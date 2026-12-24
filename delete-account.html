@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Your GEM Account - GEM</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f7f7f8;
+      --surface: #ffffff;
+      --text: #17171a;
+      --muted: #686870;
+      --accent: #d74750;
+      --border: #e5e5e9;
+      --field: #fafafb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(760px, calc(100% - 32px));
+      margin: 32px auto;
+      padding: 40px;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 2rem;
+    }
+
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    p,
+    ul {
+      margin: 8px 0;
+    }
+
+    ul {
+      padding-left: 22px;
+    }
+
+    .updated,
+    .hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .brand {
+      color: var(--accent);
+    }
+
+    .notice {
+      margin: 20px 0;
+      padding: 14px 16px;
+      background: #fff5f5;
+      border: 1px solid #f3d2d4;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    form {
+      margin-top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--field);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.96rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid rgba(215, 71, 80, 0.35);
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .required {
+      color: var(--accent);
+    }
+
+    button {
+      justify-self: start;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(0.94);
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: #f1f8f3;
+      border: 1px solid #cde7d5;
+      border-radius: 10px;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    code {
+      background: var(--field);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 0 auto;
+        width: 100%;
+        min-height: 100vh;
+        padding: 28px 20px;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Delete Your Account</h1>
+    <p class="updated">Last updated: December 24, 2026</p>
+
+    <p>
+      This page lets you request permanent deletion of your
+      <span class="brand"><strong>GEM</strong></span> account (package
+      <code>com.groupeight.gem</code>) and all data associated with it.
+    </p>
+
+    <div class="notice">
+      <strong>What will be deleted:</strong> your account information (username and
+      profile details), content you created or shared (posts, images, comments,
+      likes, and follows), and related usage data. Deletion is permanent and
+      cannot be undone.
+    </div>
+
+    <h2>Request Account Deletion</h2>
+    <p class="hint">
+      Fill in the details below and we will open a pre-filled email to our support
+      address. We will verify and process your request within 30 days.
+    </p>
+
+    <form id="delete-form" novalidate>
+      <div>
+        <label for="account">Account username or email <span class="required">*</span></label>
+        <input id="account" name="account" type="text" required
+               placeholder="The username or email used in GEM">
+      </div>
+
+      <div>
+        <label for="contact">Your contact email <span class="required">*</span></label>
+        <input id="contact" name="contact" type="email" required
+               placeholder="Where we can reach you to confirm deletion">
+      </div>
+
+      <div>
+        <label for="reason">Reason (optional)</label>
+        <textarea id="reason" name="reason"
+                  placeholder="Anything else you would like us to know"></textarea>
+      </div>
+
+      <button type="submit">Send Deletion Request</button>
+    </form>
+
+    <div class="result" id="result">
+      <strong>Your deletion request is ready.</strong>
+      <p class="hint">
+        If your email app did not open automatically, use the button below or copy
+        the request and send it to
+        <a id="support-link" href="#">our support address</a>.
+      </p>
+      <pre id="request-text"></pre>
+      <div class="actions">
+        <a id="mailto-link" href="#"><button type="button">Open Email App</button></a>
+        <button type="button" class="btn-secondary" id="copy-btn">Copy Request</button>
+      </div>
+    </div>
+
+    <h2>Contact</h2>
+    <p>
+      You can also request deletion at any time by emailing
+      <a id="support-link-2" href="#">our support address</a>
+      with the subject <strong>"GEM Account Deletion Request"</strong>.
+    </p>
+
+    <p class="hint">
+      For more information about how GEM handles your data, see our
+      <a id="privacy-link" href="#">Privacy Policy</a>.
+    </p>
+  </main>
+
+  <script>
+    // === CONFIGURE THESE BEFORE DEPLOYING ===
+    const SUPPORT_EMAIL = "epraise527@gmail.com";
+    const PRIVACY_POLICY_URL = "index.html";
+    // ========================================
+
+    const form = document.getElementById("delete-form");
+    const result = document.getElementById("result");
+    const requestText = document.getElementById("request-text");
+    const mailtoLink = document.getElementById("mailto-link");
+    const copyBtn = document.getElementById("copy-btn");
+
+    document.getElementById("support-link").href = "mailto:" + SUPPORT_EMAIL;
+    document.getElementById("support-link").textContent = SUPPORT_EMAIL;
+    document.getElementById("support-link-2").href = "mailto:" + SUPPORT_EMAIL;
+    document.getElementById("support-link-2").textContent = SUPPORT_EMAIL;
+    document.getElementById("privacy-link").href = PRIVACY_POLICY_URL;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const account = document.getElementById("account").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const reason = document.getElementById("reason").value.trim();
+
+      if (!account || !contact) {
+        alert("Please fill in your account username/email and your contact email.");
+        return;
+      }
+
+      const subject = "GEM Account Deletion Request";
+      const body =
+        "Hello GEM Support,\n\n" +
+        "I would like to request permanent deletion of my GEM account and all associated data.\n\n" +
+        "Account username or email: " + account + "\n" +
+        "Contact email: " + contact + "\n" +
+        (reason ? "Additional details: " + reason + "\n" : "") +
+        "\nPlease confirm once my account and data have been deleted.\n\n" +
+        "Thank you.";
+
+      const url = "mailto:" + SUPPORT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      mailtoLink.href = url;
+      requestText.textContent = "To: " + SUPPORT_EMAIL + "\nSubject: " + subject + "\n\n" + body;
+      result.classList.add("show");
+
+      window.location.href = url;
+    });
+
+    copyBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(requestText.textContent).then(function () {
+        copyBtn.textContent = "Copied!";
+        setTimeout(function () { copyBtn.textContent = "Copy Request"; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
